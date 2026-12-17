@@ -413,6 +413,33 @@ html:not(.animar) .boton::before, html:not(.animar) .averia::before, html:not(.a
 .testimonio figcaption { display: flex; flex-direction: column; font-size: 14px; line-height: 1.25; }
 .testimonio figcaption span { font-size: 13px; color: var(--tinta-2); }
 .testimonio blockquote { margin: 10px 0 0; font-size: 15px; line-height: 1.4; }
+/* ---------- volver arriba ----------
+   Abajo a la derecha, nunca en la cabecera, y sin JavaScript.
+   - Oculto arriba del todo: va dentro de .subir-zona, que empieza a 150vh del inicio y llega hasta el final.
+     Con position: sticky se queda pegado abajo de la pantalla (top = alto de pantalla - su alto - margen),
+     pero no puede salir de su zona, así que solo aparece cuando la zona entra en pantalla
+     (al bajar algo más de media pantalla).
+   - No tapa nada porque tiene su hueco reservado:
+     móvil: dentro de la barra fija, que deja libre su lado derecho (la página ya reserva el alto de la barra).
+     escritorio: en el margen derecho; donde no hay margen suficiente, el contenido deja 76px libres. */
+body { position: relative; } /* .subir-zona se mide desde el body */
+.subir-zona { position: absolute; top: 150vh; bottom: 0; right: 10px; z-index: 31; pointer-events: none; }
+.subir {
+  position: sticky; pointer-events: auto;
+  top: calc(100vh - 64px - env(safe-area-inset-bottom));
+  top: calc(100dvh - 64px - env(safe-area-inset-bottom)); /* dvh: alto real en móvil con la barra del navegador */
+  display: grid; place-items: center; width: 48px; height: 56px;
+  background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta); border-radius: 6px;
+  font: 700 26px/1 var(--texto); text-decoration: none;
+}
+.barra { padding-right: 68px; grid-template-columns: 1.6fr minmax(max-content, 1fr); } /* WhatsApp nunca se corta */
+@media (min-width: 900px) {
+  .subir-zona { right: 16px; }
+  .subir { top: calc(100vh - 112px); height: 48px; } /* encima del botón de la demo */
+}
+@media (min-width: 900px) and (max-width: 1279px) {
+  main .contenedor, .pie .contenedor { padding-right: 76px; }
+}
 .lienzo { position: relative; }
 .lienzo > span { position: absolute; display: block; }
 /* Etiqueta visible del esquema (sin alterar las piezas animadas) */
